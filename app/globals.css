@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* New theme tokens */
+:root {
+  /* Base */
+  --background: #0c1014; /* darker slate */
+  --foreground: #f8fafc; /* slate-50 */
+
+  /* Brand */
+  --brand: #10b981; /* emerald-500 */
+  --brand-foreground: #ffffff;
+  --brand-accent: #14b8a6; /* teal-500 */
+  --muted: #0f172a; /* slate-900 */
+  --muted-foreground: #94a3b8; /* slate-400 */
+
+  /* Surfaces */
+  --surface: #0f172a; /* slate-900 */
+  --surface-2: #064e3b; /* emerald-900 */
+  --surface-3: #134e4a; /* teal-900 */
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(to bottom right, #064e3b, #115e59);
+  --gradient-secondary: linear-gradient(to bottom right, #0f172a, #064e3b);
+
+  /* Tooltip */
+  --tooltip-bg: #111827;
+  --tooltip-text: #f9fafb;
+  --tooltip-label: #e5e7eb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-accent: var(--brand-accent);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #ffffff;
+    --foreground: #0b1220;
+    --surface: #ffffff;
+    --surface-2: #f3f4f6;
+    --surface-3: #e5e7eb;
+    --tooltip-bg: #ffffff;
+    --tooltip-text: #111827;
+    --tooltip-label: #111827;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* App shell helpers */
+.container-app {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.btn-primary {
+  background-color: var(--brand);
+  color: var(--brand-foreground);
+  border-radius: 0.5rem;
+  padding: 0.625rem 1rem;
+}
+.btn-primary:hover { filter: brightness(1.05); }
+
+.btn-secondary {
+  background-color: var(--surface-3);
+  color: var(--foreground);
+  border-radius: 0.5rem;
+  padding: 0.625rem 1rem;
+}
+.btn-secondary:hover { filter: brightness(1.1); }
