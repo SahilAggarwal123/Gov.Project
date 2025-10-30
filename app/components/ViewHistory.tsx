@@ -13,7 +13,7 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts"
-import { Info, ArrowLeft } from "lucide-react"
+import { Info, ArrowLeft, Menu, X } from "lucide-react"
 import type { MGNREGADistrictRecord } from "../../models/mgnrega"
 
 interface ViewHistoryProps {
@@ -83,6 +83,7 @@ const tabCardsConfig = {
 // ===== Component =====
 const ViewHistory: React.FC<ViewHistoryProps> = ({ districtName, districtRecordsMap, onClose }) => {
   const [activeTab, setActiveTab] = useState<keyof typeof tabCardsConfig>("workProgress")
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
   const historyData = useMemo(() => {
     const recs = districtRecordsMap[districtName] || []
@@ -110,9 +111,57 @@ const ViewHistory: React.FC<ViewHistoryProps> = ({ districtName, districtRecords
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-emerald-900 to-black" />
+
+      {/* Mobile navigation drawer */}
+      {mobileNavOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div className="fixed inset-0 bg-black/50" onClick={() => setMobileNavOpen(false)} />
+          <div className="relative bg-slate-900 w-72 p-4 backdrop-blur-md">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-white">Menu</h3>
+              <button
+                onClick={() => setMobileNavOpen(false)}
+                className="p-2 rounded bg-white/10 hover:bg-white/20"
+                aria-label="close menu"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              {Object.keys(tabCardsConfig).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => {
+                    setActiveTab(tab as any)
+                    setMobileNavOpen(false)
+                  }}
+                  className={`w-full text-left px-3 py-2 rounded-lg font-medium transition-all duration-200 ${
+                    activeTab === tab
+                      ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg"
+                      : "text-white/70 hover:bg-white/10"
+                  }`}
+                >
+                  {tab.replace(/([A-Z])/g, " $1").replace(/^./, (s) => s.toUpperCase())}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="relative h-full flex flex-col">
-        {/* Header */}
+                {/* Header */}
                 <header className="sticky top-0 z-10 flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-emerald-600 to-teal-700 shadow-lg">
+          {/* Mobile menu button (opens nav) */}
+          <button
+            onClick={() => setMobileNavOpen(true)}
+            className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition lg:hidden"
+            aria-label="open menu"
+          >
+            <Menu size={18} />
+          </button>
+
           <button
             onClick={onClose}
             className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition"
@@ -120,6 +169,7 @@ const ViewHistory: React.FC<ViewHistoryProps> = ({ districtName, districtRecords
           >
             <ArrowLeft size={18} />
           </button>
+
           <h2 className="text-lg sm:text-xl font-semibold tracking-wide">{districtName} — Insights</h2>
         </header>
 
@@ -148,22 +198,7 @@ const ViewHistory: React.FC<ViewHistoryProps> = ({ districtName, districtRecords
 
           {/* Main section */}
           <section className="flex-1 flex flex-col overflow-y-auto p-5 space-y-6">
-            {/* Tabs (mobile) */}
-            <div className="lg:hidden flex overflow-x-auto gap-2 pb-2">
-              {Object.keys(tabCardsConfig).map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab as any)}
-                  className={`px-4 py-2 rounded-full font-medium whitespace-nowrap ${
-                    activeTab === tab
-                      ? "bg-gradient-to-r from-violet-500 to-indigo-500 text-white"
-                      : "bg-white/10 text-white/70 hover:bg-white/15"
-                  }`}
-                >
-                  {tab.replace(/([A-Z])/g, " $1").replace(/^./, (str) => str.toUpperCase())}
-                </button>
-              ))}
-            </div>
+            {/* Mobile tabs removed to avoid duplicate nav — use top-left menu button to open the drawer */}
 
             {/* Summary cards moved below the chart */}
 
